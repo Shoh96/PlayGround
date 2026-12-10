@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#15110e" />
+  <meta name="description" content="Data Edge TMS: a 30-day driving school management tycoon set in Douala. Dispatch lessons, keep the fleet alive, chase mobile-money payments, and survive compliance." />
+  <title>Data Edge TMS — Driving School Tycoon</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2315110e'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23f4b942' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23e4673f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.7 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.3 2.3 4.4-4.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.2h5.4L9.8 21.5 19 10.4h-5.7l.2-7.9Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20c.4-3.4 2.7-5.3 5.8-5.3s5.4 1.9 5.8 5.3"/><circle cx="17.2" cy="9.5" r="2.4"/><path d="M16.3 14.6c2.6.2 4.2 1.9 4.5 4.6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c.5-4 3.3-6.2 7.2-6.2s6.7 2.2 7.2 6.2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5h16M5.2 16.5v2.2M18.8 16.5v2.2"/><path d="M3.5 16.5v-3.2l2-4.7c.2-.5.7-.8 1.2-.8h10.6c.5 0 1 .3 1.2.8l2 4.7v3.2"/><path d="M4.8 12.8h14.4"/><circle cx="7.6" cy="16.2" r="1.6"/><circle cx="16.4" cy="16.2" r="1.6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 16.5h18.4M4 16.5v2.2M20 16.5v2.2"/><path d="M2.8 16.5V8.2h10v8.3"/><path d="M12.8 10.5h4l3.2 3.1v2.9"/><circle cx="6.4" cy="16.2" r="1.7"/><circle cx="17.2" cy="16.2" r="1.7"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M20.2 6.3a5.1 5.1 0 0 1-6.6 6.6l-6.2 6.2a2.5 2.5 0 0 1-3.5-3.5l6.2-6.2a5.1 5.1 0 0 1 6.6-6.6L13.9 5.6l1.8 1.8 2.8-2.8c.5.5 1.1 1.1 1.7 1.7Z"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.2v3.6c0 .6.5 1.1 1.1 1.1h2.4l7.7 4.3V4.8L6.5 9.1H4.1C3.5 9.1 3 9.6 3 10.2Z"/><path d="M17.3 8.4a5 5 0 0 1 0 7.2M20 5.8a8.8 8.8 0 0 1 0 12.4"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3.2c0-.7.6-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2v1.3H9Z"/><path d="M8.7 10.2h6.6M8.7 13.5h6.6M8.7 16.8h4.2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.4h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 18.7V5.3L7.6 9.5H4Z"/><path d="M16.2 8.8a4.5 4.5 0 0 1 0 6.4M19 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 18.7V5.3L7.6 9.5H4Z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.2 1-1.2 1.8v.4M12 17.2v.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8 13.9 9l6.3 1.9-6.3 1.9L12 19l-1.9-6.2L3.8 10.9 10.1 9 12 2.8Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4-4.3 7-7.6 7-11.2a7 7 0 1 0-14 0C5 13.4 8 16.7 12 21Z"/><circle cx="12" cy="9.6" r="2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.8v2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 6.2 6.2L4 8.4M4 4v4.4h4.4M4 12.5a8 8 0 0 0 13.8 5.3L20 15.6M20 20v-4.4h-4.4"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 5 21M16 3l3 18M12 4v2.4M12 10.2v2.4M12 16.4V19"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.2 16.5l5.2-3M19.8 16.5l-5.2-3"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div id="game" class="game is-hidden">
+    <header class="hud">
+      <div class="brand">
+        <div class="brand-mark"><svg><use href="#i-wheel"/></svg></div>
+        <div class="brand-text">
+          <div class="brand-title">DATA EDGE <span>TMS</span></div>
+          <div class="brand-sub">Douala · School of Motoring</div>
+        </div>
+      </div>
+
+      <div class="day-meter">
+        <div class="day-row">
+          <span class="day-label">DAY <b id="hud-day">1</b><span class="day-total">/ 30</span></span>
+          <span id="hud-weekday" class="weekday">Monday</span>
+        </div>
+        <div class="day-track"><i id="hud-day-bar"></i></div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat stat-cash" id="stat-cash">
+          <div class="stat-icon"><svg><use href="#i-cash"/></svg></div>
+          <div>
+            <div class="stat-label">Cash</div>
+            <div class="stat-value"><span id="hud-cash">350,000</span><em>FCFA</em></div>
+          </div>
+        </div>
+        <div class="stat" title="Reputation drives new applicants">
+          <div class="stat-icon rep"><svg><use href="#i-star"/></svg></div>
+          <div>
+            <div class="stat-label">Reputation</div>
+            <div class="stat-value"><span id="hud-rep">45</span><em>/100</em></div>
+          </div>
+        </div>
+        <div class="stat" title="Law 2024/017 readiness">
+          <div class="stat-icon comp"><svg><use href="#i-shield"/></svg></div>
+          <div>
+            <div class="stat-label">Compliance</div>
+            <div class="stat-value"><span id="hud-comp">65</span><em>/100</em></div>
+          </div>
+        </div>
+        <div class="stat stat-ap" title="Action points refresh each morning">
+          <div class="stat-icon ap"><svg><use href="#i-bolt"/></svg></div>
+          <div>
+            <div class="stat-label">Actions</div>
+            <div class="ap-pips" id="hud-ap"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-tools">
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle sound" title="Sound"><svg><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" id="btn-help" aria-label="How to play" title="How to play"><svg><use href="#i-help"/></svg></button>
+        <button class="btn btn-gold btn-end" id="btn-end-day" aria-label="End day">
+          <span>End day</span>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="effect-bar" id="effect-bar" hidden></div>
+
+    <main class="layout">
+      <aside class="col col-fleet">
+        <section class="panel panel-fleet">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">Operations</span>
+              <h2>Fleet</h2>
+            </div>
+            <button class="mini-btn" data-open="buy-vehicle"><svg><use href="#i-car"/></svg> Buy</button>
+          </header>
+          <div id="fleet-list" class="fleet-list"></div>
+        </section>
+
+        <section class="panel panel-staff">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">Team</span>
+              <h2>Instructors</h2>
+            </div>
+            <button class="mini-btn" data-open="hire"><svg><use href="#i-user"/></svg> Hire</button>
+          </header>
+          <div id="staff-list" class="staff-list"></div>
+        </section>
+
+        <section class="panel panel-today">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">Cash flow</span>
+              <h2>Today</h2>
+            </div>
+            <span class="today-net" id="today-net">+0</span>
+          </header>
+          <div class="today-grid">
+            <div class="today-stat"><span>Revenue</span><b id="today-rev">0</b></div>
+            <div class="today-stat"><span>Spent</span><b id="today-spend">0</b></div>
+            <div class="today-stat"><span>Lessons</span><b id="today-lessons">0</b></div>
+            <div class="today-stat"><span>Graduates</span><b id="today-grads">0</b></div>
+          </div>
+          <div class="today-foot"><span>Cash on hand</span><b id="today-cash">350,000 FCFA</b></div>
+        </section>
+      </aside>
+
+      <section class="col col-board">
+        <div class="ops">
+          <div class="ops-heading">
+            <div>
+              <span class="eyebrow">Dispatch board</span>
+              <h1>Today's students</h1>
+            </div>
+            <div class="ops-capacity" id="capacity-chip"></div>
+          </div>
+
+          <div class="actions" id="action-grid">
+            <button class="action action-primary" data-action="teach">
+              <span class="action-icon"><svg><use href="#i-wheel"/></svg></span>
+              <span class="action-copy"><b>Teach lesson</b><small>Tenir une leçon</small></span>
+              <span class="action-cost"><svg><use href="#i-bolt"/></svg>1</span>
+            </button>
+            <button class="action" data-action="collect">
+              <span class="action-icon"><svg><use href="#i-phone"/></svg></span>
+              <span class="action-copy"><b>Chase fees</b><small>MoMo reminders</small></span>
+              <span class="action-cost"><svg><use href="#i-bolt"/></svg>1</span>
+            </button>
+            <button class="action" data-action="service">
+              <span class="action-icon"><svg><use href="#i-wrench"/></svg></span>
+              <span class="action-copy"><b>Service</b><small>22,000 FCFA</small></span>
+              <span class="action-cost"><svg><use href="#i-bolt"/></svg>1</span>
+            </button>
+            <button class="action" data-action="marketing">
+              <span class="action-icon"><svg><use href="#i-mega"/></svg></span>
+              <span class="action-copy"><b>Run ads</b><small>+2 leads · 20k</small></span>
+              <span class="action-cost"><svg><use href="#i-bolt"/></svg>1</span>
+            </button>
+            <button class="action" data-action="compliance">
+              <span class="action-icon"><svg><use href="#i-clipboard"/></svg></span>
+              <span class="action-copy"><b>Audit</b><small>+10 comp · 8k</small></span>
+              <span class="action-cost"><svg><use href="#i-bolt"/></svg>1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="roster" id="roster"></div>
+        <div class="roster-empty" id="roster-empty" hidden>
+          <div class="empty-art"><svg><use href="#i-road"/></svg></div>
+          <h3>No students on the board</h3>
+          <p>Run ads or protect your reputation to bring in new applicants. They arrive each morning.</p>
+        </div>
+
+        <section class="panel panel-map">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">City view</span>
+              <h2>Douala dispatch</h2>
+            </div>
+            <span class="map-chip" id="map-chip">0 pins</span>
+          </header>
+          <div class="map-wrap">
+            <svg class="map-svg" id="map-svg" viewBox="0 0 520 196" role="img" aria-label="Map of Douala districts with active learners"></svg>
+            <div class="map-legend">
+              <span><i class="legend-dot car"></i> Car learner</span>
+              <span><i class="legend-dot truck"></i> Truck learner</span>
+              <span><i class="legend-dot fleet"></i> Fleet</span>
+              <span class="map-demand" id="map-demand"></span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="col col-platform">
+        <section class="panel panel-goals">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">Month one</span>
+              <h2>Targets</h2>
+            </div>
+            <span class="target-ring" id="target-ring">0/4</span>
+          </header>
+          <ul class="targets" id="target-list"></ul>
+          <p class="goal-hint" id="goal-hint">Clear all four by day 30 to earn the city licence.</p>
+        </section>
+
+        <section class="panel panel-upgrades">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">DES platform</span>
+              <h2>Upgrades</h2>
+            </div>
+            <span class="upgrade-count" id="upgrade-count">0/6</span>
+          </header>
+          <div id="upgrade-list" class="upgrade-list"></div>
+        </section>
+
+        <section class="panel panel-feed">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">Live feed</span>
+              <h2>Activity</h2>
+            </div>
+            <span class="live-dot">Live</span>
+          </header>
+          <div id="feed" class="feed"></div>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="mobile-bar" aria-label="Quick actions">
+      <button data-action="teach"><svg><use href="#i-wheel"/></svg><span>Teach</span></button>
+      <button data-action="collect"><svg><use href="#i-phone"/></svg><span>Fees</span></button>
+      <button data-action="service"><svg><use href="#i-wrench"/></svg><span>Service</span></button>
+      <button class="mobile-end" id="btn-end-day-mobile"><span>End day</span><svg><use href="#i-arrow"/></svg></button>
+    </nav>
+  </div>
+
+  <div class="start-screen" id="start-screen">
+    <div class="start-sun" aria-hidden="true"></div>
+    <div class="start-skyline" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 220V150h60v-28h44v28h58v-52h52v52h40v-20h48v20h52v-70h66v70h40v-34h46v34h54v-48h66v48h50v-24h42v24h62v-58h54v58h40v-18h52v18h56v-42h40v42h46v-26h52v26h50v-62h62v62h42v-20h46v20h60v70Z" />
+      </svg>
+    </div>
+    <div class="start-road" aria-hidden="true"><i></i></div>
+    <div class="start-inner">
+      <div class="start-kicker"><span></span> A DATA EDGE SYSTEMS PRODUCTION</div>
+      <h1 class="start-title">Driving School<br /><em>Tycoon</em></h1>
+      <p class="start-sub">Thirty days in Douala. Dispatch lessons, keep the fleet roadworthy, chase mobile-money payments, and pass the compliance audit before the month runs out.</p>
+      <div class="start-facts">
+        <div><b>30</b><span>days</span></div>
+        <div><b>4</b><span>targets</span></div>
+        <div><b>1</b><span>shot</span></div>
+      </div>
+      <div class="start-buttons">
+        <button class="btn btn-gold btn-xl" id="btn-start">Start the month <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-ghost btn-xl" id="btn-continue" hidden>Continue</button>
+      </div>
+      <p class="start-note">Playable in your browser · progress saves automatically</p>
+    </div>
+    <div class="start-foot">
+      <span>DES TMS · v1.0</span>
+      <span>FCFA · Africa/Douala</span>
+      <span>Law 2024/017 aligned</span>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
